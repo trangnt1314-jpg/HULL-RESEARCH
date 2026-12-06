@@ -1,0 +1,10 @@
+# V4.5.0 — P0 Research Preview (incomplete)
+Baseline: original V4.4 ZIP, unchanged. New market-behavior.js is selected by the checked Market Behavior control. Existing QualityEngine.candidate callers share the new candidate path; legacy analyze and V4 directionFirst remain available programmatically. Direction uses confirmed structure/BOS and Supertrend fallback, not aggregate score. Separate regime/lifecycle, momentum, strength and flow proxy; known barrier and estimated net room diagnostics; independent pullback, breakout, retest, continuation and structure candidates. Unknown barrier is explicitly marked and does not prove reward. Existing range setup and legacy quality inputs remain. No new independent execution core, immutable scenario event store, full MTF hierarchy, re-entry state, replay, missed opportunity lab, OOS ablation, BTC impact or dynamic exit optimization yet. Existing backtest/forward execution differences remain. Thresholds are research hypotheses, not validated. No live data or browser validation. 89 node tests pass (86 legacy + 3 synthetic new tests). Do not label stable or use as evidence of profitability.
+
+## V4.5.1 — Hull Strategy Research Lab (experimental)
+- Added an isolated Hull research module supporting HMA, EHMA and THMA variants, with HMA 55 as the default.
+- Added H0 Hull Original vs H1 Hull + Market Behavior comparison using the same closed OHLCV series.
+- Signals are evaluated on closed candles and filled at the next candle open; opposite Hull signal closes an existing position. H1 only opens a new position when Direction, Structure, Regime and Lifecycle checks pass.
+- Added configurable capital, per-side fee and per-side slippage, summary metrics and CSV trade-log export.
+- Added four Hull research unit tests. All 93 Node tests pass.
+- Limitations: this is a research-only prototype; no funding, spread model, separate train/validation/OOS partition, MTF context, parameter optimization or browser/live-data validation. The MBE gates are hypotheses, not validated thresholds. Do not infer profitability from this preview.

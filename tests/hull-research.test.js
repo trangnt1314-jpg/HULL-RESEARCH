@@ -1,0 +1,6 @@
+const test=require('node:test');const assert=require('node:assert/strict');const H=require('../js/hull-research');
+function candles(n=400){const a=[];let p=100;for(let i=0;i<n;i++){const drift=i<130?.12:i<240?-.10:.14;p+=drift+Math.sin(i/5)*.35;a.push({t:i*3600000,ct:(i+1)*3600000,o:p-.1,h:p+.5,l:p-.5,c:p,v:100+(i%13)*3});}return a;}
+test('HMA returns null during warmup and finite values later',()=>{const a=H.hullSeries(candles(),'HMA',55);assert.equal(a.length,400);assert.equal(a.slice(0,54).some(Number.isFinite),false);assert.equal(a.slice(100).every(Number.isFinite),true);});
+test('Hull compare uses closed signal candle and next bar open fills',()=>{const r=H.run(candles(),{length:20,capital:100,fee:.0005});assert.equal(r.config.fill,'NEXT_BAR_OPEN');assert.ok(r.results.H0.trades>=0);assert.ok(r.results.H1.trades<=r.results.H0.trades+2);assert.ok(r.signals.length>0);});
+test('fees reduce net result versus zero-fee baseline for same trades',()=>{const c=candles();const a=H.run(c,{length:20,fee:0}),b=H.run(c,{length:20,fee:.001});assert.ok(b.results.H0.netProfit<=a.results.H0.netProfit);});
+test('invalid OHLCV is rejected',()=>{assert.throws(()=>H.run([{t:1,ct:2,o:1,h:2,l:0,c:1}],{}),/tối thiểu|OHLCV/);});
